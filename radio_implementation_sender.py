@@ -9,6 +9,7 @@
 
 import radio
 from microbit import *
+
 from g18_radio_module import Message
 
 radio.config(channel=18, group=18)
@@ -19,11 +20,11 @@ Message.set_key("super secret key")
 
 condition = False
 
-if not Message.establish_connection(is_child=True):  # or False on the parent
-    display.scroll("HANDSHAKE FAILED")
-    raise SystemExit
-else:
-    display.show(Image("99999:90009:90009:90009:99999"))
+while True:
+    if Message.establish_connection(is_child=True):  # or False on the parent
+        display.show(Image("99999:90009:90009:90009:99999"))
+        break
+    sleep(100)
 
 # while not condition:
 #     message = Message("GOOD INFORMATION", "info")

@@ -19,11 +19,11 @@ Message.set_key("super secret key")
 
 condition = False
 
-if not Message.establish_connection(is_child=False):  # or False on the parent
-    display.scroll("HANDSHAKE FAILED")
-    raise SystemExit
-else:
-    display.show(Image("99999:90009:90009:90009:99999"))
+while True:
+    if Message.establish_connection(is_child=True):  # or False on the parent
+        display.show(Image("99999:90009:90009:90009:99999"))
+        break
+    sleep(100)
 
 # while not condition:
 #     message = "GOOD INFORMATION"
