@@ -19,19 +19,17 @@ def update():
     if packet is not None and packet.type == 3:
         try:
            dose = int(packet.content)
-        except:
+        except ValueError:
             pass
 
     if pin_logo.is_touched() and dose is not None:        
-        display.scroll(str(dose) + "ml", wait=False, loop=False)
+        display.scroll(str(dose) + "ml")
         while pin_logo.is_touched():
             sleep(20) # attend que le doigt soit retiré
+        gestion_eveil_baby.redessiner()  # redessine l'état du bébé après l'affichage de la dose
     elif pin_logo.is_touched():
         display.show(Image.NO)
         while pin_logo.is_touched():
             sleep(20)
         sleep(1000)
         gestion_eveil_baby.redessiner()  # redessine l'état du bébé après l'affichage de "NO"
-
-
-    sleep(20)

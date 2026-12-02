@@ -40,7 +40,7 @@ def update():
     if maintenant - dernier_mesure < 100:  # on ne fait la mesure que toutes les 100 ms
         return  
     dernier_mesure = maintenant
-    if maintenant - dernier_envoi > 400: # si boucle bloquée, réinitialisation de l'historique
+    if maintenant - dernier_mesure > 400: # si boucle bloquée, réinitialisation de l'historique
         x_prec, y_prec, z_prec = x, y, z  
         historique.clear() 
         return
