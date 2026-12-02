@@ -4,12 +4,6 @@ import radio
 from g18_radio_module import Message
 
 
-
-radio.config(channel=18, group=18)
-radio.on()      
-Message.set_key("super secret key")
-
-
 # Musique pour calmer le bébé
 tune = [
     "C4:4", "D", "E", "C",
@@ -36,11 +30,21 @@ historique = []   # on utilsera cette liste dans le calcule de la moyenne glissa
 x_prec, y_prec, z_prec = accelerometer.get_x(), accelerometer.get_y(), accelerometer.get_z()  
 etat_precedent = None
 dernier_envoi = 0
+dernier_mesure = 0
 
-
-while True:
+def update():
+    global dernier_mesure, x_prec, y_prec, z_prec, etat_precedent, dernier_envoi
     x,y,z = accelerometer.get_x(), accelerometer.get_y(), accelerometer.get_z()
 
+    maintenant = running_time()
+    if maintenant - dernier_mesure < 100:  # on ne fait la mesure que toutes les 100 ms
+        return  
+    dernier_mesure = maintenant
+    if maintenant - dernier_envoi > 400: # si boucle bloquée, réinitialisation de l'historique
+        x_prec, y_prec, z_prec = x, y, z  
+        historique.clear() 
+        return
+    
     # calcul de la variation d'acceleration
     variation = abs(x - x_prec) + abs(y - y_prec) + abs(z - z_prec)
     x_prec, y_prec, z_prec = x, y, z
@@ -97,4 +101,14 @@ while True:
             Message(etat, TYPE_MESSAGE).send()
             dernier_envoi = running_time()  # on met à jour le temps du dernier envoi
 
-    sleep(100)  # pause de 100 ms avant la prochaine mesure
+
+
+def redessiner():
+    if etat_precedent == "calme":
+        display.show(Image.HAPPY)
+    elif etat_precedent == "agite":
+        display.show(Image.SAD)
+    elif etat_precedent == "tres agite":
+        display.show(Image.ANGRY)
+
+    
