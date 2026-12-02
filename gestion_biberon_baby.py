@@ -1,15 +1,12 @@
 from microbit import *
 from g18_radio_module import Message
-import radio
-
-radio.config(channel=18, group=18)
-radio.on()
-Message.set_key("super secret key") 
+import gestion_eveil_baby
 
 
 dose = None
 
-while True:
+def update():
+    global dose
     try:
         packet = Message.receive()
     except Exception:
@@ -22,19 +19,17 @@ while True:
     if packet is not None and packet.type == 3:
         try:
            dose = int(packet.content)
-        except:
+        except ValueError:
             pass
 
     if pin_logo.is_touched() and dose is not None:        
-        display.scroll(str(dose) + "ml", wait=False, loop=False)
+        display.scroll(str(dose) + "ml")
         while pin_logo.is_touched():
             sleep(20) # attend que le doigt soit retiré
+        gestion_eveil_baby.redessiner()  # redessine l'état du bébé après l'affichage de la dose
     elif pin_logo.is_touched():
         display.show(Image.NO)
         while pin_logo.is_touched():
             sleep(20)
         sleep(1000)
-        display.clear()
-
-
-    sleep(20)
+        gestion_eveil_baby.redessiner()  # redessine l'état du bébé après l'affichage de "NO"
