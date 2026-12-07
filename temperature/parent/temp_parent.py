@@ -9,7 +9,7 @@ radio.config(channel=18, group=18)
 radio.on()
 Message.set_key("super secret key")
 
-TYPE_TEMPERATURE = 3
+TYPE_TEMPERATURE = 5
 
 
 def alerte(danger):
