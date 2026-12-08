@@ -141,4 +141,3 @@ def redessiner():
         display.show(Image.SAD)
     elif etat_precedent == "tres agite":
         display.show(Image.ANGRY)
-
