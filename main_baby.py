@@ -10,6 +10,9 @@ radio.config(channel=18, group=18)
 radio.on()
 Message.set_key("super secret key")
 
+VOLUME = 128
+set_volume(VOLUME)
+
 # Handshake : le bébé envoie le seed, on réessaie jusqu'à ce que le parent réponde
 display.show(Image.DIAMOND_SMALL)
 while not Message.establish_connection(True):
