@@ -9,18 +9,10 @@ chute = False  # pour indiquer si une chute a été détectée
 display.show(Image.ASLEEP)
 dernier_envoi = running_time()
 
-def update():
+def update(packet):
     global dernier_envoi, etat_affiche, chute
 
-    # Détecter un message de la part du bébé.
-    try:
-        packet = Message.receive()
-    except Exception:
-        packet = None
-
-    # Afin d'éviter la saturation de la mémoire, on vide les nonces mémorisées.
-    if len(Message._seen_nonces) > 5:
-        Message._seen_nonces.clear()
+    # Le paquet est lu une seule fois dans main_parent.py puis distribué.
 
     if packet is not None and packet.type == 2:  # si le message est de type état du bébé
         etat_bebe = packet.content

@@ -1,6 +1,7 @@
 from microbit import *
 from g18_radio_module import Message
-import gestion_eveil_parent  
+import gestion_eveil_parent
+import gestion_temp_parent
 
 
 
@@ -71,7 +72,7 @@ def update():
 
     # toucher le logo pour lire la dose totale
     if pin_logo.is_touched():        
-        display.scroll(str(dose) + "ml")
+        display.scroll(str(dose) + "ml " + gestion_temp_parent.texte())
         while pin_logo.is_touched():
             sleep(20) # attend que le doigt soit retiré
         gestion_eveil_parent.redessiner() 

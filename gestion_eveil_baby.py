@@ -66,11 +66,12 @@ def update():
     x, y, z = accelerometer.get_x(), accelerometer.get_y(), accelerometer.get_z()
 
     maintenant = running_time()
-    if maintenant - dernier_mesure < 100:  # on ne fait la mesure que toutes les 100 ms
+    ecart = maintenant - dernier_mesure
+    if ecart < 100:  # on ne fait la mesure que toutes les 100 ms
         return
     dernier_mesure = maintenant
     if (
-        maintenant - dernier_mesure > 400
+        ecart > 400
     ):  # si boucle bloquée, réinitialisation de l'historique
         x_prec, y_prec, z_prec = x, y, z
         historique.clear()
