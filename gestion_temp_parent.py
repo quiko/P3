@@ -5,8 +5,9 @@ import gestion_eveil_parent
 TYPE_TEMPERATURE = 5
 DUREE_ALERTE = 1500  # ms d'affichage de l'icône d'alerte
 
-ICONES = [None, Image.SQUARE_SMALL, Image.SQUARE, Image.TRIANGLE]
-NOTES = [None, "b3", "c4", "d6"]
+# danger 1 à 3 : trop chaud, danger 4 : trop froid (< 16 °C)
+ICONES = [None, Image.SQUARE_SMALL, Image.SQUARE, Image.TRIANGLE, Image.MEH]
+NOTES = [None, "b3", "c4", "d6", "c5"]
 
 temp = None
 fin_alerte = 0

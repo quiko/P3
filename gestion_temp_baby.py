@@ -14,7 +14,9 @@ def update():
 
     temp = temperature()
 
-    if temp < 24:
+    if temp < 16:
+        danger = 4  # froid
+    elif temp < 24:
         danger = 0
     elif temp < 26:
         danger = 1
