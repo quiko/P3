@@ -1,7 +1,7 @@
 # P3 - be:bi baby-monitor avec deux micro:bit
 Moniteur de bébé à deux cartes micro:bit V2 communicant par radio:
--La carte bébé mesure son agitation, detecte les chutes,joue une berceuse pour calmer bébé, mesure la température et reçois ma quantité de lait.
--La carte parent affiche les états du bébé, déclenche les alarmes et permet de saisir les doses de lait.
+- La carte bébé mesure son agitation, detecte les chutes,joue une berceuse pour calmer bébé, mesure la température et reçois ma quantité de lait.
+- La carte parent affiche les états du bébé, déclenche les alarmes et permet de saisir les doses de lait.
 
 
 ## Équipe
@@ -43,7 +43,8 @@ ufs put gestion_temp_parent.py
 ufs put gestion_main_parent.py main.py
 ```
 
-Appuyez ensuite surle bouton reset au dos de la carte.Ne flashez pas de .hex après la copie:cela efface les fichiers.
+Appuyez ensuite surle bouton reset au dos de la carte.
+Ne flashez pas le fichier hex après la copie, cela efface les fichiers.
 Pour supprimer un fichier: ufs rm <nom>
 
 ## Utilisation
