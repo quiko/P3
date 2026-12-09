@@ -13,6 +13,10 @@ import random
 
 import radio
 
+import time
+
+from microbit import sleep
+
 
 def hashing(string):
     def to_32(value):
@@ -83,7 +87,7 @@ class Message:
             seed = random.randint(0, 2**30 - 1)
             Message(str(seed), 0x01).send()
             # on recois le messge de confirmation
-            reply = Message.receive()
+            reply = cls.blocking_receive()
             # on check bien que c'est une réponse que l'on veux
             if reply is None or reply.type != 0x01:
                 return False
@@ -98,7 +102,7 @@ class Message:
             cls._key = cls._key + str(c_p)
             return True
         else:
-            msg = Message.receive()
+            msg = cls.blocking_receive()
             if msg is None or msg.type != 0x01:
                 return False
             try:
@@ -150,6 +154,17 @@ class Message:
             return None
         cls._seen_nonces.add(nonce)
         return cls(content, mtype)
+
+    @classmethod
+    def blocking_receive(cls, timeout_ms=3000):
+        """Foncion that wait for receive"""
+        t0 = time.ticks_ms()
+        while time.ticks_diff(time.ticks_ms(), t0) < timeout_ms:
+            p = cls.receive()
+            if p is not None:
+                return p
+            sleep(20)
+        return None
 
     @classmethod
     def reset(cls):

@@ -41,6 +41,7 @@ tune = [
 ]
 
 # ----- SEUILS ISSUS DELA MESURE DE L'ACCELEROMETRE ( voire fichiers de mesurements ) -----
+# ⤷ remodifié depuis donc ne sont plus lié
 
 SEUIL_AGITE = 1000
 SEUIL_TRES_AGITE = 2000
@@ -66,12 +67,11 @@ def update():
     x, y, z = accelerometer.get_x(), accelerometer.get_y(), accelerometer.get_z()
 
     maintenant = running_time()
-    if maintenant - dernier_mesure < 100:  # on ne fait la mesure que toutes les 100 ms
+    ecart = maintenant - dernier_mesure
+    if ecart < 100:  # on ne fait la mesure que toutes les 100 ms
         return
     dernier_mesure = maintenant
-    if (
-        maintenant - dernier_mesure > 400
-    ):  # si boucle bloquée, réinitialisation de l'historique
+    if ecart > 400:  # si boucle bloquée, réinitialisation de l'historique
         x_prec, y_prec, z_prec = x, y, z
         historique.clear()
         return
@@ -141,4 +141,3 @@ def redessiner():
         display.show(Image.SAD)
     elif etat_precedent == "tres agite":
         display.show(Image.ANGRY)
-
