@@ -32,7 +32,7 @@ ufs put g18_radio_module.py
 ufs put gestion_eveil_baby.py
 ufs put gestion_biberon_baby.py
 ufs put gestion_temp_bebe.py
-ufs put gestion_main_baby.py main.py
+ufs put main_baby.py main.py
 ```
 carte parent:
 ```
@@ -40,7 +40,7 @@ ufs put g18_radio_module.py
 ufs put gestion_eveil_parent.py
 ufs put gestion_biberon_parent.py
 ufs put gestion_temp_parent.py
-ufs put gestion_main_parent.py main.py
+ufs put main_parent.py main.py
 ```
 
 Appuyez ensuite surle bouton reset au dos de la carte.
