@@ -157,6 +157,7 @@ class Message:
 
     @classmethod
     def blocking_receive(cls, timeout_ms=3000):
+        """Foncion that wait for receive"""
         t0 = time.ticks_ms()
         while time.ticks_diff(time.ticks_ms(), t0) < timeout_ms:
             p = cls.receive()

@@ -41,6 +41,7 @@ tune = [
 ]
 
 # ----- SEUILS ISSUS DELA MESURE DE L'ACCELEROMETRE ( voire fichiers de mesurements ) -----
+# ⤷ remodifié depuis donc ne sont plus lié
 
 SEUIL_AGITE = 1000
 SEUIL_TRES_AGITE = 2000
@@ -70,9 +71,7 @@ def update():
     if ecart < 100:  # on ne fait la mesure que toutes les 100 ms
         return
     dernier_mesure = maintenant
-    if (
-        ecart > 400
-    ):  # si boucle bloquée, réinitialisation de l'historique
+    if ecart > 400:  # si boucle bloquée, réinitialisation de l'historique
         x_prec, y_prec, z_prec = x, y, z
         historique.clear()
         return

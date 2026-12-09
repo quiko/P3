@@ -23,6 +23,9 @@ def update():
         display.scroll(str(dose) + "ml")
         while pin_logo.is_touched():
             sleep(20)  # attend que le doigt soit retiré
+            # constatation : le pin logo est aussi considéré comme touché
+            #                si on touche l'arrière en haut a gauche.
+            #                à cosidérer durant présentation
         gestion_eveil_baby.redessiner()  # redessine l'état du bébé après l'affichage de la dose
     elif pin_logo.is_touched():
         display.show(Image.NO)
