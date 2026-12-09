@@ -20,7 +20,7 @@ Quiko: Hasnaa Oulad Chouiayakh
 | **Chute** | Détecte la chute libre et envoie une alerte | Crâne + son, jusqu'à acquittement |
 | **Lien radio** | Renvoie son état toutes les 5 s | Visage confus si rien reçu depuis 15 s |
 | **Doses de lait** | Reçoit et affiche le total | Saisit, supprime, remet à zéro, affiche le total |
-| **Température** | Mesure toutes les 10 s et envoie | Icône + son selon le niveau de danger |
+| **Température** | Mesure toutes les 4 s et envoie | Icône + son selon le niveau de danger |
 
 
 ## Installation
@@ -72,8 +72,9 @@ Pour supprimer un fichier: ufs rm <nom>
 | Crâne (+ son) | Chute détectée |
 | Endormi | En attente du premier message (parent) |
 | Confus | Plus de nouvelles du bébé depuis 15 s (parent) |
-| Petit carré / carré / triangle (+ son) | Température : danger 1 / 2 / 3 (parent) |
+| Petit carré / carré / triangle (+ son) / visage meh (:/) | Température : danger 1 / 2 / 3 / 4 (parent) |
 
+Et la première icône sur les deux Micro:bit est un petit cœur pour le bébé et un grand pour le parent durant l'handshake initial
 
 ## Fonctionnement ##
 
@@ -87,15 +88,20 @@ On fais la moyenne des 10 dernières variation (1 seconde), les seuils sont venu
 ### Chute ###
 La carte bébé utilise le geste 'freefall' de l'accélérometre et envoie le message 'chute' deux fois.
 
+### Lait ###
+Les données du lait sont sauvegardé dans un fichier interne `dose.txt`. Ce qui permet de recommencer une session sans perdre la valeur.
+
 ### Protocoles radio ###
 Canal 18, groupe 18, clé partagée. Chaque message a un **type** (entier) et un contenu texte :
 
 | Type | Sens | Contenu | Quand |
 |---|---|---|---|
-| 1 | — | réservé (handshake du module, non utilisé) | — |
+| 1 | — | réservé (handshake du module radio) | — |
 | 2 | bébé → parent | `calme`, `agite`, `tres agite` ou `chute` | au changement, puis toutes les 5 s |
 | 3 | parent → bébé | dose totale en ml (ex. `30`) | à chaque changement, puis toutes les 5 s |
-| 4 | bébé → parent | `température,danger` (ex. `25,1`) | toutes les 10 s |
+| 5 | bébé → parent | `température,danger` (ex. `25,1`) | toutes les 4 s |
+
+Le type 4 n'est pas utilisé
 
 ## Limites connus ##
 - temperature() mesure la temperature de puce , souvent quelques degrés en dessus de la température de la pièce.
